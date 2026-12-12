@@ -1,11 +1,21 @@
 ---
 name: super-resolution
-description: Diagnose image style and missing detail, reconstruct only what the requested look supports, and deliver verified high-resolution raster images on Apple Silicon using MPS or a validated MPS–Neural Engine hybrid. Use when faces, materials, lines, or environments fail at native pixels despite high nominal resolution.
+description: "图片超分、语义细节增强、照片变清晰、高清修复、放大图片、提升分辨率、4K/6K/12K、upscale, enhance, restore, super-resolution. Use for image enlargement or detail enhancement in any workspace. Inspect missing semantic detail, reconstruct it when authorized, and verify native-pixel improvement; pixel resizing alone never completes a detail request."
 ---
 
 # Super-Resolution
 
 Decide the intended visual language before writing a prompt. Source semantics, backend execution, image quality, and final delivery are separate verdicts. For a requested nonphotographic 12K-detail result, read [12k-quality.md](references/12k-quality.md) before routing or approving any trial. File dimensions and valid anatomy do not establish sufficient effective detail. Real-ESRGAN enlarges an approved master; VOSR2 may creatively reconstruct missing photographic detail after a passing target-scale crop trial. For VOSR2 delivery, use the tested ANE hybrid with pinned conversion evidence and a same-device package plan. MPS-only VOSR2 is a diagnostic control, not a delivery entrypoint. Never switch routes silently after a failure.
+
+## Mandatory detail-first contract
+
+Apply this skill for ordinary enlargement and clarity requests even when the user does not say “semantic” or name this skill. Read this installed skill and execute its workflow from any workspace; resolve scripts, references and assets relative to this skill directory, never the caller's working directory.
+
+- Before selecting a route, inspect the actual source at native pixels and identify the requested detail gain in focal subjects/materials. For “超分 / 变清晰 / 高清 / 增强细节”, added pixel dimensions, sharpening, denoising, or a Real-ESRGAN run alone cannot establish completion.
+- If focal detail is missing, the clean lane is unavailable. Perform semantic reconstruction with an available image-edit generator under the approved truth mode, or the validated VOSR2 route after its crop gate. Preserve identity, text, geometry, intended blur and source style. A generic enhancement request does not authorize changing identity or claiming invented detail as recovered evidence.
+- If reconstruction is unavailable or its native-pixel trial fails, report the concrete blocker and unfinished result. Never substitute resizing, sharpening, a different unverified backend, or a report marked pass.
+- Before delivery, inspect paired source/final crops of the same focal regions at matched scale plus the final at 100%. State what visible semantic/material detail improved and check artifacts and protected content. No meaningful detail gain means failed detail enhancement, regardless of output dimensions. Do not invent measurements or visual passes.
+- The clean lane is allowed only after inspection establishes that the requested detail already exists and only output size needs changing, or when the user explicitly requests resizing without reconstructed detail. Record the observed reason; do not assume this from a high source resolution.
 
 ## Resolution routing
 
@@ -40,7 +50,7 @@ Before promoting a passing crop to a whole-image run, inspect each unique high-r
 
 Before any generation, compare viable plans by expected image-edit calls, total submitted crop area, repeated review work, and full neural passes. `prepare_regions.py` records region count and gross crop coverage; this is a workload proxy, not a price quote. Choose the least work that still resolves every acceptance-critical defect. Do not start with local edits and later discover that a whole-image edit was necessary.
 
-- **Clean lane:** source already has coherent semantics; approve and enlarge once.
+- **Clean lane:** source already contains the requested focal detail, with native-pixel evidence satisfying the mandatory detail-first contract; approve and enlarge once. Coherent anatomy alone is insufficient.
 - **Local lane:** defects are sparse and the global look is stable; batch only affected regions. Merge nearby defects when they share context and all faces retain working density. Avoid duplicate crop overlap.
 - **Global lane:** defects or style conversion affect most of the composition, or many local edits would repeat the same context; at most one whole-image edit, then only indispensable high-density repairs.
 - **Evidence-preserving lane:** when exact identity or detail is required but no supporting pixels or references exist, report that limit; do not invent a claimed restoration.
